@@ -21,8 +21,7 @@ const Login = () => {
   const navigate = useNavigate()
 
   const handleLogin = () => {
-    // Later you'll add real login logic here
-    navigate('/question-form')  // or whatever your route is
+    navigate('/question-form')  
   }
 
   return (

@@ -110,7 +110,7 @@ const QuestionForm = () => {
   return (
     <CContainer className="mt-4">
 
-      {/* ✅ Message de succès */}
+      {/* Message de succès */}
       {successMsg && (
         <div className="mb-3">
           <CButton color="light" className="float-end" onClick={() => setSuccessMsg('')}>✖</CButton>
@@ -268,7 +268,7 @@ const QuestionForm = () => {
         )}
       </CRow>
 
-      {/* ✅ TEST FINAL */}
+      {/*  TEST FINAL */}
       {selectedQuestions.length > 0 && (
         <CCard className="mt-4">
           <CCardBody>

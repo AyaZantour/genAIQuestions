@@ -2,33 +2,32 @@
 import React, { useEffect, useState } from "react";
 
 export default function SendTestForm() {
-  // State for tests, selected test, candidate emails, loading, and messages
   const [tests, setTests] = useState([]);
   const [selectedTestId, setSelectedTestId] = useState("");
   const [candidateEmails, setCandidateEmails] = useState([""]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  // --- 1️⃣ Load tests from backend on component mount ---
+  // Charger les tests au montage du composant
   useEffect(() => {
     const fetchTests = async () => {
       try {
-        const res = await fetch("/api/tests"); // must match your backend route
-        if (!res.ok) throw new Error("Failed to fetch tests");
+        const res = await fetch("/api/tests");
+        if (!res.ok) throw new Error("Impossible de récupérer les tests");
 
         const data = await res.json();
-        setTests(data); // save all tests
-        if (data.length > 0) setSelectedTestId(data[0]._id); // default selection
+        setTests(data);
+        if (data.length > 0) setSelectedTestId(data[0]._id);
       } catch (err) {
-        console.error("Error fetching tests:", err);
-        setMessage("Failed to load tests. Check backend is running.");
+        console.error("Erreur lors du chargement des tests:", err);
+        setMessage("⚠️ Échec du chargement des tests. Vérifiez que le serveur fonctionne.");
       }
     };
 
     fetchTests();
   }, []);
 
-  // --- 2️⃣ Handle candidate email input changes ---
+  // Gestion des changements d’email
   const handleEmailChange = (index, value) => {
     const updated = [...candidateEmails];
     updated[index] = value;
@@ -39,19 +38,18 @@ export default function SendTestForm() {
   const removeEmailField = (index) =>
     setCandidateEmails((prev) => prev.filter((_, i) => i !== index));
 
-  // --- 3️⃣ Submit the test to candidates ---
+  // Envoi des invitations
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
 
-    // Flatten emails in case user uses commas
     const emailsToSend = candidateEmails
       .flatMap((e) => e.split(","))
       .map((x) => x.trim())
       .filter(Boolean);
 
     if (!selectedTestId || emailsToSend.length === 0) {
-      setMessage("Select a test and enter at least one candidate email.");
+      setMessage("⚠️ Veuillez sélectionner un test et saisir au moins un email candidat.");
       return;
     }
 
@@ -65,27 +63,27 @@ export default function SendTestForm() {
 
       const data = await res.json();
       if (res.ok) {
-        setMessage(`✅ Invitations sent to ${emailsToSend.length} candidate(s).`);
-        setCandidateEmails([""]); // reset inputs
+        setMessage(` Invitations envoyées avec succès à ${emailsToSend.length} candidat(s).`);
+        setCandidateEmails([""]);
       } else {
-        setMessage(data?.message || data?.error || "Failed to send invitations.");
+        setMessage(data?.message || data?.error || "❌ Échec de l’envoi des invitations.");
       }
     } catch (err) {
-      console.error("Network error sending invitations:", err);
-      setMessage("Network error while sending invitations.");
+      console.error("Erreur réseau lors de l’envoi des invitations:", err);
+      setMessage("❌ Erreur réseau. Impossible d’envoyer les invitations.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto", padding: 16 }}>
-      <h2>Send Test Invitations</h2>
+    <div style={{ maxWidth: 720, margin: "0 auto", padding: 20 }}>
+      <h2 style={{ marginBottom: 16 }}>Envoyer des invitations de test</h2>
 
       <form onSubmit={handleSubmit}>
-        {/* --- Test dropdown --- */}
+        {/* Sélection du test */}
         <label style={{ display: "block", marginBottom: 12 }}>
-          Select Test:
+          <b>Choisissez un test :</b>
           <select
             value={selectedTestId}
             onChange={(e) => setSelectedTestId(e.target.value)}
@@ -100,14 +98,14 @@ export default function SendTestForm() {
           </select>
         </label>
 
-        {/* --- Candidate emails --- */}
-        <div style={{ marginTop: 12 }}>
-          <label>Candidate Emails:</label>
+        {/* Emails candidats */}
+        <div style={{ marginTop: 16 }}>
+          <label><b>Adresses email des candidats :</b></label>
           {candidateEmails.map((email, idx) => (
             <div key={idx} style={{ display: "flex", gap: 8, marginTop: 8 }}>
               <input
                 type="email"
-                placeholder="candidate@example.com"
+                placeholder="exemple@domaine.com"
                 value={email}
                 onChange={(e) => handleEmailChange(idx, e.target.value)}
                 disabled={loading}
@@ -120,27 +118,24 @@ export default function SendTestForm() {
                   onClick={() => removeEmailField(idx)}
                   disabled={loading}
                   style={{ padding: "8px 12px" }}
+                  title="Supprimer cet email"
                 >
-                  Remove
+                  ❌
                 </button>
               )}
             </div>
           ))}
           <div style={{ marginTop: 8 }}>
             <button type="button" onClick={addEmailField} disabled={loading}>
-              + Add another
+              ➕ Ajouter un champ
             </button>
           </div>
-
-          <p style={{ marginTop: 8, fontSize: 12, opacity: 0.8 }}>
-            Tip: you can also paste multiple emails in one field separated by commas.
-          </p>
         </div>
 
-        {/* --- Submit button --- */}
-        <div style={{ marginTop: 16 }}>
+        {/* Bouton soumission */}
+        <div style={{ marginTop: 20 }}>
           <button type="submit" disabled={loading || tests.length === 0}>
-            {loading ? "Sending..." : "Send Invitations"}
+            {loading ? "⏳ Envoi en cours..." : "📨 Envoyer les invitations"}
           </button>
         </div>
       </form>

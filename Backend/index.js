@@ -7,7 +7,7 @@ const app = express()
 
 // Middleware
 app.use(cors())
-app.use(express.json()) // this must be here for req.body to work
+app.use(express.json()) 
 
 // Routes
 const questionRoutes = require('./routes/questions')

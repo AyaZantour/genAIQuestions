@@ -1,4 +1,6 @@
 // CandidateTest model
+const mongoose = require("mongoose");
+
 const CandidateTestSchema = new mongoose.Schema({
   candidateEmail: { type: String, required: true },
   candidateName: String, // optional

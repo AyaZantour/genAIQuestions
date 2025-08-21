@@ -1,7 +1,7 @@
 // routes/sendtest.js
 const express = require("express");
 const router = express.Router();
-const Test = require("../models/Test"); // adjust path if needed
+const Test = require("../models/Test"); 
 const sendEmail = require("../utils/emailService");
 
 // POST /api/send-test
@@ -23,12 +23,13 @@ router.post("/", async (req, res) => {
     const testLink = `http://localhost:3000/take-test/${testId}`;
 
     // Email content
-    const subject = `Invitation: Take the test "${test.title}"`;
+    const subject = `Invitation : Passez le test "${test.title}"`;
     const html = `
-      <p>You have been invited to take the test <b>${test.title}</b>.</p>
-      <p>Click the link below to start:</p>
+      <p>Vous avez été invité(e) par Whitecape à passer le test <b>${test.title}</b>.</p>
+      <p>Cliquez sur le lien ci-dessous pour commencer :</p>
       <a href="${testLink}">${testLink}</a>
-      <p>Good luck!</p>
+      <p>Bonne chance !</p>
+
     `;
 
     // Send to all candidates

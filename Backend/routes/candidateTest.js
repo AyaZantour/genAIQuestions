@@ -1,6 +1,6 @@
 // routes/candidateTest.js
 const express = require("express");
-const CandidateTest = require("../models/CandidateTest"); // make sure path is right
+const CandidateTest = require("../models/CandidateTest"); 
 const Test = require("../models/Test");
 
 const router = express.Router();
