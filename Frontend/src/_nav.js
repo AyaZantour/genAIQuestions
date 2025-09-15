@@ -14,6 +14,7 @@ import {
   cilPuzzle,
   cilSpeedometer,
   cilStar,
+  cilEnvelopeClosed,
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 
@@ -37,12 +38,20 @@ const _nav = [
   
 {
   component: CNavItem,
-  name: 'Send Test',
+  name: 'Envoie de Test',
   to: '/send-test',
+  icon: <CIcon icon={cilEnvelopeClosed} customClassName="nav-icon" />,
   
 },
 
+{
+    component: CNavItem,
+    name: 'Tests',
+    to: '/tests',
+    icon: <CIcon icon={cilList} customClassName="nav-icon" />, 
+  },
 
+/*
   {
     component: CNavTitle,
     name: 'Theme',
@@ -461,7 +470,7 @@ const _nav = [
     name: 'Docs',
     href: 'https://coreui.io/react/docs/templates/installation/',
     icon: <CIcon icon={cilDescription} customClassName="nav-icon" />,
-  },
+  }, */
 ]
 
 export default _nav

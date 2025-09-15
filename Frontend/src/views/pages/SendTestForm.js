@@ -1,5 +1,18 @@
-// frontend/src/views/SendTestForm.jsx
 import React, { useEffect, useState } from "react";
+import {
+  CCard,
+  CCardHeader,
+  CCardBody,
+  CForm,
+  CFormLabel,
+  CFormInput,
+  CFormSelect,
+  CButton,
+  CRow,
+  CCol,
+  CSpinner,
+  CAlert,
+} from "@coreui/react";
 
 export default function SendTestForm() {
   const [tests, setTests] = useState([]);
@@ -8,7 +21,7 @@ export default function SendTestForm() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  // Charger les tests au montage du composant
+  // Fetch tests
   useEffect(() => {
     const fetchTests = async () => {
       try {
@@ -27,7 +40,7 @@ export default function SendTestForm() {
     fetchTests();
   }, []);
 
-  // Gestion des changements d’email
+  // Email handlers
   const handleEmailChange = (index, value) => {
     const updated = [...candidateEmails];
     updated[index] = value;
@@ -38,7 +51,7 @@ export default function SendTestForm() {
   const removeEmailField = (index) =>
     setCandidateEmails((prev) => prev.filter((_, i) => i !== index));
 
-  // Envoi des invitations
+  // Send invitations
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -63,7 +76,7 @@ export default function SendTestForm() {
 
       const data = await res.json();
       if (res.ok) {
-        setMessage(` Invitations envoyées avec succès à ${emailsToSend.length} candidat(s).`);
+        setMessage(`✅ Invitations envoyées avec succès à ${emailsToSend.length} candidat(s).`);
         setCandidateEmails([""]);
       } else {
         setMessage(data?.message || data?.error || "❌ Échec de l’envoi des invitations.");
@@ -77,70 +90,80 @@ export default function SendTestForm() {
   };
 
   return (
-    <div style={{ maxWidth: 720, margin: "0 auto", padding: 20 }}>
-      <h2 style={{ marginBottom: 16 }}>Envoyer des invitations de test</h2>
+    <CRow className="justify-content-center">
+      <CCol md={8}>
+        <CCard className="shadow-sm">
+          <CCardHeader>
+            <h5>📨 Envoyer des invitations de test</h5>
+          </CCardHeader>
+          <CCardBody>
+            <CForm onSubmit={handleSubmit}>
+              {/* Select test */}
+              <CFormLabel>Choisissez un test</CFormLabel>
+              <CFormSelect
+                value={selectedTestId}
+                onChange={(e) => setSelectedTestId(e.target.value)}
+                disabled={loading || tests.length === 0}
+                className="mb-3"
+              >
+                {[...new Map(tests.map((t) => [t.title, t])).values()].map((t) => (
+                  <option key={t._id} value={t._id}>
+                    {t.title}
+                  </option>
+                ))}
+              </CFormSelect>
 
-      <form onSubmit={handleSubmit}>
-        {/* Sélection du test */}
-        <label style={{ display: "block", marginBottom: 12 }}>
-          <b>Choisissez un test :</b>
-          <select
-            value={selectedTestId}
-            onChange={(e) => setSelectedTestId(e.target.value)}
-            disabled={loading || tests.length === 0}
-            style={{ marginLeft: 8, padding: 6 }}
-          >
-            {tests.map((t) => (
-              <option key={t._id} value={t._id}>
-                {t.title}
-              </option>
-            ))}
-          </select>
-        </label>
+              {/* Candidate emails */}
+              <CFormLabel>Adresses email des candidats</CFormLabel>
+              {candidateEmails.map((email, idx) => (
+                <div key={idx} className="d-flex gap-2 mb-2">
+                  <CFormInput
+                    type="email"
+                    placeholder="exemple@domaine.com"
+                    value={email}
+                    onChange={(e) => handleEmailChange(idx, e.target.value)}
+                    disabled={loading}
+                    required
+                  />
+                  {candidateEmails.length > 1 && (
+                    <CButton
+                      type="button"
+                      color="danger"
+                      variant="outline"
+                      onClick={() => removeEmailField(idx)}
+                      disabled={loading}
+                    >
+                      ❌
+                    </CButton>
+                  )}
+                </div>
+              ))}
+              <CButton type="button" color="secondary" onClick={addEmailField} disabled={loading}>
+                ➕ Ajouter un champ
+              </CButton>
 
-        {/* Emails candidats */}
-        <div style={{ marginTop: 16 }}>
-          <label><b>Adresses email des candidats :</b></label>
-          {candidateEmails.map((email, idx) => (
-            <div key={idx} style={{ display: "flex", gap: 8, marginTop: 8 }}>
-              <input
-                type="email"
-                placeholder="exemple@domaine.com"
-                value={email}
-                onChange={(e) => handleEmailChange(idx, e.target.value)}
-                disabled={loading}
-                required
-                style={{ flex: 1, padding: 8 }}
-              />
-              {candidateEmails.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => removeEmailField(idx)}
-                  disabled={loading}
-                  style={{ padding: "8px 12px" }}
-                  title="Supprimer cet email"
-                >
-                  ❌
-                </button>
-              )}
-            </div>
-          ))}
-          <div style={{ marginTop: 8 }}>
-            <button type="button" onClick={addEmailField} disabled={loading}>
-              ➕ Ajouter un champ
-            </button>
-          </div>
-        </div>
+              {/* Submit */}
+              <div className="mt-4">
+                <CButton type="submit" color="primary" disabled={loading || tests.length === 0}>
+                  {loading ? (
+                    <>
+                      <CSpinner size="sm" /> Envoi en cours...
+                    </>
+                  ) : (
+                    "📨 Envoyer les invitations"
+                  )}
+                </CButton>
+              </div>
+            </CForm>
 
-        {/* Bouton soumission */}
-        <div style={{ marginTop: 20 }}>
-          <button type="submit" disabled={loading || tests.length === 0}>
-            {loading ? "⏳ Envoi en cours..." : "📨 Envoyer les invitations"}
-          </button>
-        </div>
-      </form>
-
-      {message && <p style={{ marginTop: 16 }}>{message}</p>}
-    </div>
+            {message && (
+              <CAlert color={message.startsWith("✅") ? "success" : "danger"} className="mt-3">
+                {message}
+              </CAlert>
+            )}
+          </CCardBody>
+        </CCard>
+      </CCol>
+    </CRow>
   );
 }

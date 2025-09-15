@@ -9,7 +9,7 @@ router.post('/create', async (req, res) => {
   try {
     const newTest = await Test.create({
       title,
-      selectedQuestions,
+      selectedQuestions, // array of ObjectIds
       totalTime,
       createdBy: 'Admin',
       viewer: null, 
@@ -23,16 +23,14 @@ router.post('/create', async (req, res) => {
   }
 })
 
-
 // Get all tests
 router.get("/", async (req, res) => {
   try {
-    const tests = await Test.find();
-    res.json(tests);
+    const tests = await Test.find().populate('selectedQuestions')
+    res.json(tests)
   } catch (error) {
     res.status(500).json({ error: "Failed to fetch tests" });
   }
 });
-
 
 module.exports = router

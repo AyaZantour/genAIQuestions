@@ -1,3 +1,4 @@
+//this is the gemini version, i kept it to compare both codes but im not gonna be using it in this version of the project
 const express = require('express')
 const router = express.Router()
 const Question = require('../models/Question')
@@ -10,7 +11,7 @@ const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' })
 function parseGeminiResponse(text) {
   try {
     const cleaned = text
-      .replace(/```json/g, '')   // Remove markdown
+      .replace(/```json/g, '')   
       .replace(/```/g, '')
       .trim()
 

@@ -1,7 +1,7 @@
-// routes/sendtest.js
 const express = require("express");
 const router = express.Router();
-const Test = require("../models/Test"); 
+const Test = require("../models/Test");
+const CandidateTest = require("../models/CandidateTest"); // ✅ import model
 const sendEmail = require("../utils/emailService");
 
 // POST /api/send-test
@@ -19,25 +19,38 @@ router.post("/", async (req, res) => {
       return res.status(404).json({ message: "Test not found" });
     }
 
-    // Generate test link for candidates
-    const testLink = `http://localhost:3000/take-test/${testId}`;
+    const sentTo = [];
 
-    // Email content
-    const subject = `Invitation : Passez le test "${test.title}"`;
-    const html = `
-      <p>Vous avez été invité(e) par Whitecape à passer le test <b>${test.title}</b>.</p>
-      <p>Cliquez sur le lien ci-dessous pour commencer :</p>
-      <a href="${testLink}">${testLink}</a>
-      <p>Bonne chance !</p>
-
-    `;
-
-    // Send to all candidates
+    // Create a CandidateTest + send email for each candidate
     for (const email of emails) {
+      //  create candidate test
+      const candidateTest = new CandidateTest({
+        candidateEmail: email,
+        testId,
+        status: "sent",
+        answers: [],
+      });
+
+      await candidateTest.save();
+
+      //  generate unique link for this candidate
+      const testLink = `http://localhost:3000/#/take-test/${candidateTest._id}`;
+
+      // Email content
+      const subject = `Invitation : Passez le test "${test.title}"`;
+      const html = `
+        <p>Vous avez été invité(e) par Whitecape à passer le test <b>${test.title}</b>.</p>
+        <p>Cliquez sur le lien ci-dessous pour commencer :</p>
+        <a href="${testLink}">${testLink}</a>
+        <p>Bonne chance !</p>
+      `;
+
+      // Send email
       await sendEmail(email, subject, html);
+      sentTo.push(email);
     }
 
-    res.json({ message: "✅ Emails sent successfully" });
+    res.json({ message: "✅ Emails sent successfully", sentTo });
   } catch (error) {
     console.error("❌ Error in /send-test:", error);
     res.status(500).json({ message: "Error sending test emails", error });

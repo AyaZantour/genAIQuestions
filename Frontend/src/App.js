@@ -5,13 +5,14 @@ import QuestionForm from './views/pages/QuestionForm'
 import CandidateTestPage from "./views/pages/CandidateTestPage";
 import SendTestForm from './views/pages/SendTestForm';
 
-
+import TestListPage from './views/pages/TestListPage';
 
 import { CSpinner, useColorModes } from '@coreui/react'
 import './scss/style.scss'
 
 
 import './scss/examples.scss'
+import AdminSubmissionsPage from './views/pages/AdminSubmissionsPage';
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -54,10 +55,11 @@ const App = () => {
           <Route exact path="/register" name="Register Page" element={<Register />} />
           <Route exact path="/404" name="Page 404" element={<Page404 />} />
           <Route exact path="/500" name="Page 500" element={<Page500 />} />
-          <Route path="*" name="Home" element={<DefaultLayout />} />
           <Route path="/test/:id" element={<CandidateTestPage />} />
           <Route path="/tests/:id/send" element={<SendTestForm />} />
           <Route path="/take-test/:candidateTestId" element={<CandidateTestPage />} />
+          <Route path="*" name="Home" element={<DefaultLayout />} />
+
           
 
 
@@ -67,7 +69,6 @@ const App = () => {
     </HashRouter>
   )
 }
-//          <Route path="/take-test/:id" element={<CandidateTestPage />} />
 
 
 export default App

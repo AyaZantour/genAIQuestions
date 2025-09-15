@@ -11,7 +11,7 @@ const Cards = React.lazy(() => import('./views/base/cards/Cards'))
 const Carousels = React.lazy(() => import('./views/base/carousels/Carousels'))
 const Collapses = React.lazy(() => import('./views/base/collapses/Collapses'))
 const ListGroups = React.lazy(() => import('./views/base/list-groups/ListGroups'))
-const Navs = React.lazy(() => import('./views/base/navs/Navs'))
+//const Navs = React.lazy(() => import('./views/base/navs/Navs'))
 const Paginations = React.lazy(() => import('./views/base/paginations/Paginations'))
 const Placeholders = React.lazy(() => import('./views/base/placeholders/Placeholders'))
 const Popovers = React.lazy(() => import('./views/base/popovers/Popovers'))
@@ -52,6 +52,8 @@ const Toasts = React.lazy(() => import('./views/notifications/toasts/Toasts'))
 
 const SendTestForm = React.lazy(() => import('./views/pages/SendTestForm'));
 import CandidateTestPage from './views/pages/CandidateTestPage'; // adjust if your path differs
+import AdminSubmissionsPage from './views/pages/AdminSubmissionsPage'
+import TestListPage from './views/pages/TestListPage'
 
 const Widgets = React.lazy(() => import('./views/widgets/Widgets'))
 
@@ -59,9 +61,11 @@ const routes = [
   { path: '/', exact: true, name: 'Home' },
   { path: '/dashboard', name: 'Dashboard', element: <Dashboard /> },
   { path: '/question-form', name: 'Génération de questions', element: <QuestionForm /> },
-  { path: '/send-test', name: 'Send Test', element: <SendTestForm /> },
+  { path: '/send-test', name: 'Envoie de Test', element: <SendTestForm /> },
   { path: '/take-test/:id', name: 'Take Test', element: <CandidateTestPage /> },
-
+  { path: "/submissions/:testId", name: "Submissions", element: <AdminSubmissionsPage /> },
+  { path: "/tests", name: "Tests", element: <TestListPage /> },
+  
 
   { path: '/theme', name: 'Theme', element: <Colors />, exact: true },
   { path: '/theme/colors', name: 'Colors', element: <Colors /> },
@@ -73,7 +77,7 @@ const routes = [
   { path: '/base/carousels', name: 'Carousel', element: <Carousels /> },
   { path: '/base/collapses', name: 'Collapse', element: <Collapses /> },
   { path: '/base/list-groups', name: 'List Groups', element: <ListGroups /> },
-  { path: '/base/navs', name: 'Navs', element: <Navs /> },
+ // { path: '/base/navs', name: 'Navs', element: <Navs /> },
   { path: '/base/paginations', name: 'Paginations', element: <Paginations /> },
   { path: '/base/placeholders', name: 'Placeholders', element: <Placeholders /> },
   { path: '/base/popovers', name: 'Popovers', element: <Popovers /> },

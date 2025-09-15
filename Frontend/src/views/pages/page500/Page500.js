@@ -1,4 +1,4 @@
-import React from 'react'
+/* import React from 'react'
 import {
   CButton,
   CCol,
@@ -39,3 +39,4 @@ const Page500 = () => {
 }
 
 export default Page500
+*/
